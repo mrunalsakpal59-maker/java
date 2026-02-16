@@ -1,28 +1,70 @@
-let num1 = parseFloat(prompt("Enter first number:"));
-let num2 = parseFloat(prompt("Enter second number:"));
-let operator = prompt("Enter operator (+, -, *, /):");
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arithmetic Operations using Switch Case</title>
+</head>
+<body>
 
-switch (operator) {
-    case '+':
-        alert("Result: " + (num1 + num2));
-        break;
+    <h2>Simple Calculator</h2>
 
-    case '-':
-        alert("Result: " + (num1 - num2));
-        break;
+    <label>Enter First Number:</label>
+    <input type="number" id="num1"><br><br>
 
-    case '*':
-        alert("Result: " + (num1 * num2));
-        break;
+    <label>Enter Second Number:</label>
+    <input type="number" id="num2"><br><br>
 
-    case '/':
-        if (num2 !== 0) {
-            alert("Result: " + (num1 / num2));
-        } else {
-            alert("Error: Division by zero");
+    <label>Select Operator:</label>
+    <select id="operator">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (*)</option>
+        <option value="/">Division (/)</option>
+        <option value="%">Modulus (%)</option>
+    </select><br><br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculate() {
+            let num1 = parseFloat(document.getElementById("num1").value);
+            let num2 = parseFloat(document.getElementById("num2").value);
+            let operator = document.getElementById("operator").value;
+            let result;
+
+            switch(operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+
+                case '-':
+                    result = num1 - num2;
+                    break;
+
+                case '*':
+                    result = num1 * num2;
+                    break;
+
+                case '/':
+                    if (num2 !== 0) {
+                        result = num1 / num2;
+                    } else {
+                        result = "Error: Division by zero";
+                    }
+                    break;
+
+                case '%':
+                    result = num1 % num2;
+                    break;
+
+                default:
+                    result = "Invalid Operator";
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + result;
         }
-        break;
+    </script>
 
-    default:
-        alert("Invalid operator");
-}
+</body>
+</html>
